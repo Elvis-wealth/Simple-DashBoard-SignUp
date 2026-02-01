@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Dashboard</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <div class="logo-img">
+          <img src="./Assets/ChromeGen Logo.svg" alt="logo" />
+        </div>
+        <h3>Codex</h3>
+      </div>
+
+      <div class="sign-login">
+        <button id="signUp" class="signUp">Sign Up</button>
+        <button id="logIn" class="logIn">Log In</button>
+      </div>
+    </header>
+
+    <div class="main">
+      <aside class="sidebar">
+        <div class="navlinks active">
+          <a href="#">
+            <i data-lucide="folder-closed"></i>
+            <span>Files</span>
+          </a>
+        </div>
+
+        <div class="navlinks">
+          <a href="#">
+            <i data-lucide="rotate-ccw"></i>
+            <span>Recents</span>
+          </a>
+        </div>
+
+        <div class="navlinks">
+          <a href="#">
+            <i data-lucide="heart"></i>
+            <span>Favorites</span>
+          </a>
+        </div>
+      </aside>
+
+      <div class="main-screen">
+        <div class="header-container">
+          <div class="header-text">
+            <h1>Welcome to your dashboard</h1>
+            <p>Last seen: Yesterday</p>
+          </div>
+          <div class="btn">
+            <button class="btn-atn">Create new file</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal" id="modal-signUp">
+        <div class="close-modal" id="close-modal">
+          <i data-lucide="x"></i>
+        </div>
+        <div class="heading">
+          <h3>Sign Up</h3>
+          <p>Create an Account With Us</p>
+        </div>
+        <form id="form">
+          <div class="input-groups">
+            <label for="fullname">Fullname</label>
+            <input
+              type="text"
+              placeholder="e.g John Doe"
+              id="fullname"
+              name="fullname"
+              required
+            />
+            <div class="error">
+              <p id="nameerror"></p>
+            </div>
+          </div>
+
+          <div class="input-groups">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              placeholder="e.g JohnDoe@mail.com"
+              id="email"
+              name="email"
+              required
+            />
+            <div class="error">
+              <p id="emailerror"></p>
+            </div>
+          </div>
+
+          <div class="input-groups">
+            <label for="password">Enter password</label>
+            <input type="password" id="password" name="password" required />
+            <div class="error">
+              <p id="passworderror"></p>
+            </div>
+          </div>
+          <button type="submit">Sign Up</button>
+        </form>
+      </div>
+    </div>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        lucide.createIcons();
+      });
+    </script>
+    <script src="./index.js"></script>
+  </body>
+</html>
