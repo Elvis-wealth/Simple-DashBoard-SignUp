@@ -9,6 +9,11 @@ const password = document.getElementById("password");
 const nameError = document.getElementById("nameerror");
 const emailError = document.getElementById("emailerror");
 const passwordError = document.getElementById("passworderror");
+const welcomeMessage = document.getElementById("welcome-message");
+const createButton = document.getElementById("btn-atn");
+const fileOverlay = document.getElementById("file-modal-overlay");
+const fileModal = document.getElementById("file-modal-signUp");
+const closeFileModalButton = document.getElementById("close-file-modal");
 
 signUpButton.addEventListener("click", openSignUpModal);
 
@@ -22,6 +27,18 @@ function closeModal() {
   modalOverlay.classList.remove("modal-overlay-visible");
   modalOverlay.classList.add("modal-overlay");
 }
+function createNewFile() {
+  fileOverlay.classList.remove("file-modal-overlay");
+  fileOverlay.classList.add("file-modal-overlay-visible");
+}
+function closeFileModal() {
+  if (fileOverlay.classList.contains("file-modal-overlay-visible")) {
+    fileOverlay.classList.remove("file-modal-overlay-visible");
+    fileOverlay.classList.add("file-modal-overlay");
+  }
+}
+createButton.addEventListener("click", createNewFile);
+closeFileModalButton.addEventListener("click", closeFileModal);
 // has 2 words with only letters and space
 function fullNameIsValid(name) {
   let nameValue = name.trim().split(" ");
@@ -62,6 +79,7 @@ function ValidFullName(fullname) {
   nameError.textContent = "";
   return true;
 }
+
 fullName.addEventListener("input", function () {
   ValidFullName(fullName.value);
 });

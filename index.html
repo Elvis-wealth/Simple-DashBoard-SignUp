@@ -23,37 +23,31 @@
     </header>
 
     <div class="main">
-      <aside class="sidebar">
-        <div class="navlinks active">
-          <a href="#">
-            <i data-lucide="folder-closed"></i>
-            <span>Files</span>
-          </a>
-        </div>
-
-        <div class="navlinks">
-          <a href="#">
-            <i data-lucide="rotate-ccw"></i>
-            <span>Recents</span>
-          </a>
-        </div>
-
-        <div class="navlinks">
-          <a href="#">
-            <i data-lucide="heart"></i>
-            <span>Favorites</span>
-          </a>
-        </div>
-      </aside>
-
       <div class="main-screen">
         <div class="header-container">
           <div class="header-text">
-            <h1>Welcome to your dashboard</h1>
+            <h1 id="welcome-message">Welcome to your Dashboard</h1>
             <p>Last seen: Yesterday</p>
           </div>
           <div class="btn">
-            <button class="btn-atn">Create new file</button>
+            <button class="btn-atn" id="btn-atn">Create new file</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="files-container" id="files-container">
+        <!-- Files will be dynamically added here -->
+
+        <div class="files" id="files">
+          <div class="title-icon" id="title-icon">
+            <a href="" id="title-link">Title Description</a>
+            <i data-lucide="trash-2" class="icon"></i>
+          </div>
+          <div class="file-description" id="file-description">
+            <p id="description">
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam
+              , quod.
+            </p>
           </div>
         </div>
       </div>
@@ -105,6 +99,56 @@
             </div>
           </div>
           <button type="submit">Sign Up</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="file-modal-overlay" id="file-modal-overlay">
+      <div class="modal" id="file-modal-signUp">
+        <div class="close-modal" id="close-file-modal">
+          <i data-lucide="x"></i>
+        </div>
+        <div class="heading">
+          <h3>Create New File</h3>
+          <p>Create a new file in your dashboard</p>
+        </div>
+        <form id="form">
+          <div class="input-groups">
+            <label for="filename">Name of File</label>
+            <input
+              type="text"
+              placeholder="e.g Project Plan"
+              id="filename"
+              name="filename"
+              required
+            />
+            <div class="error">
+              <p id="filenameerror"></p>
+            </div>
+          </div>
+
+          <div class="input-groups">
+            <label for="fileLink">Enter File Link</label>
+            <input
+              type="text"
+              placeholder="e.g https://example.com/file"
+              id="fileLink"
+              name="fileLink"
+              required
+            />
+            <div class="error">
+              <p id="fileLinkerror"></p>
+            </div>
+          </div>
+
+          <div class="input-groups">
+            <label for="fileDescription">File Description</label>
+            <textarea name="fileDescription" id="fileDescription"></textarea>
+            <div class="error">
+              <p id="fileDescriptionerror"></p>
+            </div>
+          </div>
+          <button type="submit">Create File</button>
         </form>
       </div>
     </div>
