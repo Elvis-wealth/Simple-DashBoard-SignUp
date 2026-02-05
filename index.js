@@ -14,6 +14,14 @@ const createButton = document.getElementById("btn-atn");
 const fileOverlay = document.getElementById("file-modal-overlay");
 const fileModal = document.getElementById("file-modal-signUp");
 const closeFileModalButton = document.getElementById("close-file-modal");
+const fileForm = document.getElementById("file-form");
+const fileName = document.getElementById("filename");
+const fileDescription = document.getElementById("fileDescription");
+const fileNameError = document.getElementById("filenameerror");
+const fileDescriptionError = document.getElementById("fileDescriptionerror");
+const fileLink = document.getElementById("fileLink");
+const fileLinkError = document.getElementById("fileLinkerror");
+const fileContainer = document.getElementById("files-container");
 
 signUpButton.addEventListener("click", openSignUpModal);
 
@@ -190,3 +198,96 @@ form.addEventListener("submit", function (e) {
     alert("Sign up successful!");
   }
 });
+// File creation form
+
+let createdFiles = [];
+
+function IsFileNameEmpty(name) {
+  let nameValue = name.value;
+  if (nameValue.trim() === "") {
+    fileNameError.textContent = "File name cannot be empty.";
+    return true;
+  }
+  return false;
+}
+function IsFileDescriptionEmpty(description) {
+  let descriptionValue = description.value;
+  if (descriptionValue.trim() === "") {
+    fileDescriptionError.textContent = "File description cannot be empty.";
+    return true;
+  }
+  return false;
+}
+
+fileName.addEventListener("input", function () {
+  IsFileNameEmpty(fileName);
+});
+fileDescription.addEventListener("input", function () {
+  IsFileDescriptionEmpty(fileDescription);
+});
+
+fileForm.addEventListener("submit", function (e) {
+  e.preventDefault();
+  const fileNameValue = fileName.value;
+  const fileDescriptionValue = fileDescription.value;
+  const fileLinkValue = fileLink.value;
+
+  if (fileNameValue === "") {
+    fileNameError.textContent = "File name cannot be empty.";
+    return;
+  }
+  if (fileDescriptionValue === "") {
+    fileDescriptionError.textContent = "File description cannot be empty.";
+    return;
+  }
+  if (fileLinkValue === "") {
+    fileLinkError.textContent = "File link cannot be empty.";
+    return;
+  }
+
+  let newFile = {
+    fileName: fileNameValue,
+    fileLink: fileLinkValue,
+    fileDescription: fileDescriptionValue,
+  };
+  createdFiles.push(newFile);
+  localStorage.setItem("createdFiles", JSON.stringify(createdFiles));
+  fileForm.reset();
+  closeFileModal();
+  loadCreatedFiles();
+  printToUi();
+});
+// fetch created files from local storage on page load
+function loadCreatedFiles() {
+  if (localStorage.getItem("createdFiles")) {
+    createdFiles = JSON.parse(localStorage.getItem("createdFiles"));
+  }
+}
+function printToUi() {
+  fileContainer.innerHTML = "";
+  createdFiles.forEach((file) => {
+    const fileDiv = document.createElement("div");
+    fileDiv.classList.add("files");
+    const titleIconDiv = document.createElement("div");
+    titleIconDiv.classList.add("title-icon");
+    const titleLink = document.createElement("a");
+    titleLink.setAttribute("href", file.fileLink);
+    titleLink.setAttribute("target", "_blank");
+    titleLink.textContent = file.fileName;
+    const trashIcon = document.createElement("i");
+    trashIcon.setAttribute("data-lucide", "trash-2");
+    trashIcon.classList.add("icon");
+
+    const fileDescriptionDiv = document.createElement("div");
+    fileDescriptionDiv.classList.add("file-description");
+    const descriptionP = document.createElement("p");
+    descriptionP.textContent = file.fileDescription;
+
+    // Append elements
+    fileDescriptionDiv.append(descriptionP);
+    titleIconDiv.append(titleLink, trashIcon);
+    fileDiv.append(titleIconDiv, fileDescriptionDiv);
+    fileContainer.append(fileDiv);
+  });
+  lucide.createIcons();
+}
